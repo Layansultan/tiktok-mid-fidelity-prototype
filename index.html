@@ -7,745 +7,99 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --tt-black: #000000;
-    --tt-dark: #121212;
-    --tt-surface: #1e1e1e;
-    --tt-surface2: #2a2a2a;
-    --tt-border: #333333;
-    --tt-white: #ffffff;
-    --tt-grey: #aaaaaa;
-    --tt-grey2: #666666;
-    --tt-red: #fe2c55;
-    --tt-pink: #ff004f;
-    --tt-teal: #69c9d0;
-    --tt-blue: #2D5BE3;
-    --tt-green: #25d366;
-    --tt-amber: #f59e0b;
-    --tt-purple: #9b59b6;
-    --cue-bg: rgba(255,255,255,0.07);
-    --cue-border: rgba(255,255,255,0.12);
+    --tt-black: #000000; --tt-dark: #121212; --tt-surface: #1e1e1e; --tt-surface2: #2a2a2a;
+    --tt-border: #333333; --tt-white: #ffffff; --tt-grey: #aaaaaa; --tt-grey2: #666666;
+    --tt-red: #fe2c55; --tt-teal: #69c9d0; --tt-blue: #2D5BE3; --tt-green: #25d366;
+    --tt-amber: #f59e0b; --tt-purple: #9b59b6;
   }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: #0a0a0a;
-    color: var(--tt-white);
-    min-height: 100vh;
-    padding: 40px 24px 80px;
-  }
-
-  /* ── Page header ── */
-  .page-header {
-    text-align: center;
-    margin-bottom: 56px;
-  }
-  .page-header h1 {
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    color: var(--tt-white);
-    margin-bottom: 8px;
-  }
-  .page-header p {
-    font-size: 14px;
-    color: var(--tt-grey);
-    max-width: 560px;
-    margin: 0 auto;
-    line-height: 1.6;
-  }
-  .page-header .badge {
-    display: inline-block;
-    background: var(--tt-red);
-    color: white;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 20px;
-    margin-bottom: 14px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-  }
-
-  /* ── Feature section ── */
-  .feature-section {
-    margin-bottom: 64px;
-  }
-  .feature-label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 28px;
-    text-align: center;
-  }
-  .feature-label .pill {
-    padding: 6px 18px;
-    border-radius: 24px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    text-transform: uppercase;
-  }
+  body { font-family: 'DM Sans', sans-serif; background: #0a0a0a; color: var(--tt-white); min-height: 100vh; padding: 40px 24px 80px; }
+  .page-header { text-align: center; margin-bottom: 56px; }
+  .page-header h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .page-header p { font-size: 14px; color: var(--tt-grey); max-width: 560px; margin: 0 auto; line-height: 1.6; }
+  .page-header .badge { display: inline-block; background: var(--tt-red); color: white; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-bottom: 14px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .feature-section { margin-bottom: 64px; }
+  .feature-label { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 28px; text-align: center; }
+  .feature-label .pill { padding: 6px 18px; border-radius: 24px; font-size: 13px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; }
   .pill-repost { background: var(--tt-blue); color: white; }
-  .pill-duet   { background: var(--tt-purple); color: white; }
+  .pill-duet { background: var(--tt-purple); color: white; }
   .pill-stitch { background: var(--tt-red); color: white; }
-
-  .feature-label .desc {
-    font-size: 13px;
-    color: var(--tt-grey);
-  }
-  .screens-row {
-    display: flex;
-    gap: 28px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  /* ── Phone frame ── */
-  .phone-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-  .screen-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--tt-grey2);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-  .phone {
-    width: 260px;
-    height: 560px;
-    background: var(--tt-black);
-    border-radius: 40px;
-    border: 2.5px solid #2a2a2a;
-    overflow: hidden;
-    position: relative;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.8), 0 0 0 1px #111;
-    flex-shrink: 0;
-  }
-
-  /* ── Status bar ── */
-  .status-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 18px 4px;
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    z-index: 20;
-  }
+  .feature-label .desc { font-size: 13px; color: var(--tt-grey); }
+  .screens-row { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
+  .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .screen-label { font-size: 11px; font-weight: 600; color: var(--tt-grey2); text-transform: uppercase; letter-spacing: 1px; }
+  .phone { width: 260px; height: 560px; background: var(--tt-black); border-radius: 40px; border: 2.5px solid #2a2a2a; overflow: hidden; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.8), 0 0 0 1px #111; flex-shrink: 0; }
+  .status-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 4px; position: absolute; top: 0; left: 0; right: 0; z-index: 20; }
   .status-time { font-size: 11px; font-weight: 700; color: white; }
   .status-icons { display: flex; gap: 4px; align-items: center; }
   .status-icons span { font-size: 9px; color: white; }
-
-  /* ── Video background ── */
-  .video-bg {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(160deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
-    overflow: hidden;
-  }
-  .video-bg::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, transparent 30%, transparent 60%, rgba(0,0,0,0.7) 100%);
-  }
-  .video-grain {
-    position: absolute;
-    inset: 0;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  }
-
-  /* ── Top nav ── */
-  .top-nav {
-    position: absolute;
-    top: 28px; left: 0; right: 0;
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    z-index: 20;
-    padding: 0 12px;
-  }
-  .top-nav span {
-    font-size: 12px;
-    font-weight: 500;
-    color: rgba(255,255,255,0.5);
-    cursor: pointer;
-  }
-  .top-nav span.active {
-    color: white;
-    font-weight: 700;
-    border-bottom: 2px solid white;
-    padding-bottom: 1px;
-  }
-  .top-nav .search-icon {
-    position: absolute;
-    right: 14px;
-    font-size: 14px;
-    color: white;
-    border: none;
-    background: none;
-  }
-
-  /* ── Right action bar ── */
-  .action-bar {
-    position: absolute;
-    right: 10px;
-    bottom: 110px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    z-index: 20;
-  }
-  .action-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-  }
-  .action-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-  }
-  .action-icon.avatar {
-    background: linear-gradient(135deg, #fe2c55, #ff9500);
-    font-size: 11px;
-    font-weight: 700;
-  }
-  .action-count {
-    font-size: 9px;
-    color: white;
-    font-weight: 500;
-  }
-  .share-icon {
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-  }
-
-  /* ── Creator info ── */
-  .creator-info {
-    position: absolute;
-    bottom: 85px;
-    left: 12px;
-    right: 56px;
-    z-index: 20;
-  }
-  .creator-name {
-    font-size: 12px;
-    font-weight: 700;
-    color: white;
-    margin-bottom: 3px;
-  }
-  .creator-caption {
-    font-size: 10px;
-    color: rgba(255,255,255,0.8);
-    line-height: 1.4;
-  }
-  .music-bar {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 5px;
-  }
+  .video-bg { position: absolute; inset: 0; background: linear-gradient(160deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%); overflow: hidden; }
+  .video-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, transparent 30%, transparent 60%, rgba(0,0,0,0.7) 100%); }
+  .video-grain { position: absolute; inset: 0; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); }
+  .top-nav { position: absolute; top: 28px; left: 0; right: 0; display: flex; justify-content: center; gap: 16px; z-index: 20; padding: 0 12px; }
+  .top-nav span { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.5); cursor: pointer; }
+  .top-nav span.active { color: white; font-weight: 700; border-bottom: 2px solid white; padding-bottom: 1px; }
+  .top-nav .search-icon { position: absolute; right: 14px; font-size: 14px; color: white; }
+  .action-bar { position: absolute; right: 10px; bottom: 110px; display: flex; flex-direction: column; align-items: center; gap: 16px; z-index: 20; }
+  .action-item { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .action-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .action-icon.avatar { background: linear-gradient(135deg, #fe2c55, #ff9500); font-size: 11px; font-weight: 700; }
+  .action-count { font-size: 9px; color: white; font-weight: 500; }
+  .creator-info { position: absolute; bottom: 85px; left: 12px; right: 56px; z-index: 20; }
+  .creator-name { font-size: 12px; font-weight: 700; color: white; margin-bottom: 3px; }
+  .creator-caption { font-size: 10px; color: rgba(255,255,255,0.8); line-height: 1.4; }
+  .music-bar { display: flex; align-items: center; gap: 5px; margin-top: 5px; }
   .music-bar span { font-size: 9px; color: rgba(255,255,255,0.7); }
-
-  /* ── Bottom nav ── */
-  .bottom-nav {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 70px;
-    background: rgba(0,0,0,0.9);
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    padding: 0 4px;
-    z-index: 20;
-    border-top: 1px solid rgba(255,255,255,0.05);
-  }
-  .nav-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    font-size: 9px;
-    color: rgba(255,255,255,0.5);
-  }
+  .bottom-nav { position: absolute; bottom: 0; left: 0; right: 0; height: 70px; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: space-around; padding: 0 4px; z-index: 20; border-top: 1px solid rgba(255,255,255,0.05); }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9px; color: rgba(255,255,255,0.5); }
   .nav-item.active { color: white; }
   .nav-item .nav-icon { font-size: 16px; }
-  .add-btn {
-    background: linear-gradient(90deg, var(--tt-teal) 0%, white 45%, white 55%, var(--tt-red) 100%);
-    border-radius: 8px;
-    width: 36px;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    font-weight: 300;
-    color: black;
-  }
-
-  /* ── SHARE SHEET ── */
-  .share-sheet {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    background: var(--tt-surface);
-    border-radius: 20px 20px 0 0;
-    z-index: 30;
-    padding: 10px 0 0;
-    animation: slideUp 0.3s ease;
-  }
-  @keyframes slideUp {
-    from { transform: translateY(100%); }
-    to { transform: translateY(0); }
-  }
-  .sheet-handle {
-    width: 36px;
-    height: 3px;
-    background: var(--tt-border);
-    border-radius: 2px;
-    margin: 0 auto 12px;
-  }
-  .sheet-title {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--tt-grey);
-    text-align: center;
-    margin-bottom: 14px;
-    padding: 0 16px;
-  }
-  .share-icons-row {
-    display: flex;
-    gap: 0;
-    overflow-x: auto;
-    padding: 0 12px 14px;
-    scrollbar-width: none;
-  }
-  .share-icon-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    min-width: 52px;
-  }
-  .share-icon-circle {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: var(--tt-surface2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-  }
-  .share-icon-label {
-    font-size: 8px;
-    color: var(--tt-grey);
-    text-align: center;
-  }
-  .sheet-divider {
-    height: 1px;
-    background: var(--tt-border);
-    margin: 0 0 10px;
-  }
-
-  /* ── Repost row in sheet ── */
-  .repost-row {
-    padding: 10px 16px 6px;
-  }
-  .repost-btn-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 10px;
-    border-radius: 10px;
-    background: var(--tt-surface2);
-  }
-  .repost-icon-box {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background: rgba(255,255,255,0.08);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    flex-shrink: 0;
-  }
-  .repost-text-col { flex: 1; }
-  .repost-title {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--tt-white);
-    margin-bottom: 1px;
-  }
-
-  /* ── Consent cue variants ── */
-  .consent-cue-light {
-    font-size: 9.5px;
-    color: var(--tt-grey);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    margin-top: 2px;
-  }
-  .consent-cue-light .info-icon {
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
-    border: 1px solid var(--tt-grey2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 7px;
-    color: var(--tt-grey);
-    flex-shrink: 0;
-    cursor: pointer;
-  }
-
-  .consent-cue-medium {
-    margin: 8px 16px 6px;
-    background: rgba(45, 91, 227, 0.12);
-    border: 1px solid rgba(45, 91, 227, 0.25);
-    border-radius: 8px;
-    padding: 8px 10px;
-    display: flex;
-    align-items: flex-start;
-    gap: 7px;
-  }
-  .consent-cue-medium .info-icon {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--tt-blue);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    color: white;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-  .consent-cue-medium .cue-text {
-    font-size: 10px;
-    color: rgba(255,255,255,0.75);
-    line-height: 1.4;
-  }
-  .consent-cue-medium .cue-text strong {
-    color: #7ba7f7;
-    font-weight: 600;
-  }
-
-  .consent-cue-strong {
-    margin: 8px 16px 8px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 10px;
-    padding: 10px 12px;
-  }
-  .consent-cue-strong .cue-header {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 5px;
-  }
-  .consent-cue-strong .cue-header .info-icon {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--tt-amber);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    color: black;
-    flex-shrink: 0;
-    font-weight: 700;
-  }
-  .consent-cue-strong .cue-header span {
-    font-size: 10.5px;
-    font-weight: 700;
-    color: white;
-  }
-  .consent-cue-strong .cue-body {
-    font-size: 9.5px;
-    color: rgba(255,255,255,0.65);
-    line-height: 1.5;
-  }
-  .consent-cue-strong .cue-creator {
-    font-size: 9px;
-    color: var(--tt-teal);
-    font-weight: 600;
-  }
-
-  /* ── Progressive disclosure panel ── */
-  .disclosure-panel {
-    margin: 8px 16px 10px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 10px;
-    padding: 12px;
-  }
-  .disclosure-panel .dp-title {
-    font-size: 11px;
-    font-weight: 700;
-    color: white;
-    margin-bottom: 7px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .disclosure-panel .dp-body {
-    font-size: 9.5px;
-    color: rgba(255,255,255,0.65);
-    line-height: 1.6;
-    margin-bottom: 8px;
-  }
-  .disclosure-panel .dp-note {
-    font-size: 9px;
-    color: var(--tt-grey2);
-    font-style: italic;
-    line-height: 1.5;
-    border-top: 1px solid rgba(255,255,255,0.07);
-    padding-top: 7px;
-    margin-bottom: 8px;
-  }
-  .dp-dismiss {
-    width: 100%;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 7px;
-    color: white;
-    font-size: 10px;
-    font-weight: 600;
-    padding: 6px;
-    cursor: pointer;
-    text-align: center;
-    font-family: 'DM Sans', sans-serif;
-  }
-
-  /* ── Duet setup screen ── */
-  .duet-split {
-    position: absolute;
-    top: 44px;
-    bottom: 70px;
-    left: 0;
-    right: 0;
-    display: flex;
-  }
-  .duet-left {
-    flex: 1;
-    background: linear-gradient(160deg, #1a1a2e, #0f3460);
-    position: relative;
-    border-right: 1px solid rgba(255,255,255,0.1);
-  }
-  .duet-right {
-    flex: 1;
-    background: linear-gradient(160deg, #1c1c1c, #2a2a2a);
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .duet-original-label {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    background: rgba(0,0,0,0.6);
-    border-radius: 4px;
-    padding: 2px 6px;
-    font-size: 8px;
-    color: white;
-    font-weight: 600;
-  }
-  .duet-your-label {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    background: rgba(0,0,0,0.6);
-    border-radius: 4px;
-    padding: 2px 6px;
-    font-size: 8px;
-    color: white;
-    font-weight: 600;
-  }
-  .camera-placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    color: rgba(255,255,255,0.3);
-  }
+  .add-btn { background: linear-gradient(90deg, var(--tt-teal) 0%, white 45%, white 55%, var(--tt-red) 100%); border-radius: 8px; width: 36px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 300; color: black; }
+  .share-sheet { position: absolute; bottom: 0; left: 0; right: 0; background: var(--tt-surface); border-radius: 20px 20px 0 0; z-index: 30; padding: 10px 0 0; }
+  .sheet-handle { width: 36px; height: 3px; background: var(--tt-border); border-radius: 2px; margin: 0 auto 12px; }
+  .sheet-title { font-size: 12px; font-weight: 600; color: var(--tt-grey); text-align: center; margin-bottom: 14px; padding: 0 16px; }
+  .share-icon-item { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 52px; }
+  .share-icon-circle { width: 42px; height: 42px; border-radius: 50%; background: var(--tt-surface2); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .share-icon-label { font-size: 8px; color: var(--tt-grey); text-align: center; }
+  .sheet-divider { height: 1px; background: var(--tt-border); margin: 0 0 10px; }
+  .consent-cue-medium { margin: 8px 16px 6px; background: rgba(45,91,227,0.12); border: 1px solid rgba(45,91,227,0.25); border-radius: 8px; padding: 8px 10px; display: flex; align-items: flex-start; gap: 7px; }
+  .info-icon { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #666; display: flex; align-items: center; justify-content: center; font-size: 8px; color: #aaa; flex-shrink: 0; cursor: pointer; }
+  .consent-cue-medium .info-icon { width: 16px; height: 16px; border-radius: 50%; background: var(--tt-blue); border: none; display: flex; align-items: center; justify-content: center; font-size: 9px; color: white; flex-shrink: 0; margin-top: 1px; }
+  .consent-cue-medium .cue-text { font-size: 10px; color: rgba(255,255,255,0.75); line-height: 1.4; }
+  .consent-cue-medium .cue-text strong { color: #7ba7f7; font-weight: 600; }
+  .consent-cue-strong { margin: 8px 16px 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 10px 12px; }
+  .consent-cue-strong .cue-header { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+  .consent-cue-strong .cue-header .info-icon { width: 16px; height: 16px; border-radius: 50%; background: var(--tt-amber); display: flex; align-items: center; justify-content: center; font-size: 9px; color: black; flex-shrink: 0; font-weight: 700; }
+  .consent-cue-strong .cue-header span { font-size: 10.5px; font-weight: 700; color: white; }
+  .consent-cue-strong .cue-body { font-size: 9.5px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+  .consent-cue-strong .cue-creator { color: var(--tt-teal); font-weight: 600; }
+  .disclosure-panel { margin: 8px 16px 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px; }
+  .disclosure-panel .dp-title { font-size: 11px; font-weight: 700; color: white; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+  .disclosure-panel .dp-body { font-size: 9.5px; color: rgba(255,255,255,0.65); line-height: 1.6; margin-bottom: 8px; }
+  .disclosure-panel .dp-note { font-size: 9px; color: var(--tt-grey2); font-style: italic; line-height: 1.5; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 7px; margin-bottom: 8px; }
+  .dp-dismiss { width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); border-radius: 7px; color: white; font-size: 10px; font-weight: 600; padding: 6px; cursor: pointer; text-align: center; }
+  .duet-split { position: absolute; top: 44px; bottom: 70px; left: 0; right: 0; display: flex; }
+  .duet-left { flex: 1; background: linear-gradient(160deg, #1a1a2e, #0f3460); position: relative; border-right: 1px solid rgba(255,255,255,0.1); }
+  .duet-right { flex: 1; background: linear-gradient(160deg, #1c1c1c, #2a2a2a); position: relative; display: flex; align-items: center; justify-content: center; }
+  .duet-original-label { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.6); border-radius: 4px; padding: 2px 6px; font-size: 8px; color: white; font-weight: 600; }
+  .camera-placeholder { display: flex; flex-direction: column; align-items: center; gap: 5px; color: rgba(255,255,255,0.3); }
   .camera-placeholder .cam-icon { font-size: 24px; }
   .camera-placeholder span { font-size: 8px; }
-
-  .creator-badge {
-    position: absolute;
-    bottom: 10px;
-    left: 8px;
-    background: rgba(155, 89, 182, 0.25);
-    border: 1px solid rgba(155,89,182,0.4);
-    border-radius: 20px;
-    padding: 3px 8px;
-    font-size: 8px;
-    color: #d4a8f5;
-    font-weight: 600;
-  }
-
-  .duet-controls {
-    position: absolute;
-    bottom: 70px;
-    left: 0;
-    right: 0;
-    padding: 10px 14px 8px;
-    background: rgba(0,0,0,0.85);
-    z-index: 25;
-  }
-  .record-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    margin-bottom: 8px;
-  }
-  .record-btn {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: var(--tt-red);
-    border: 3px solid rgba(255,255,255,0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-  }
-  .side-ctrl {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-  }
-
-  /* ── Stitch setup ── */
-  .stitch-preview {
-    position: absolute;
-    top: 44px;
-    left: 0;
-    right: 0;
-    height: 180px;
-    background: linear-gradient(160deg, #1a1a2e, #0f3460);
-    overflow: hidden;
-  }
-  .stitch-clip-label {
-    position: absolute;
-    top: 8px;
-    left: 10px;
-    background: var(--tt-red);
-    border-radius: 4px;
-    padding: 2px 7px;
-    font-size: 8px;
-    font-weight: 700;
-    color: white;
-  }
-  .stitch-duration {
-    position: absolute;
-    bottom: 8px;
-    right: 10px;
-    background: rgba(0,0,0,0.6);
-    border-radius: 4px;
-    padding: 2px 6px;
-    font-size: 8px;
-    color: white;
-  }
-  .stitch-your-section {
-    position: absolute;
-    top: 224px;
-    left: 0;
-    right: 0;
-    height: 100px;
-    background: #1c1c1c;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-top: 1px solid var(--tt-border);
-  }
-  .stitch-post-btn {
-    margin: 6px 16px 0;
-    background: var(--tt-red);
-    border-radius: 8px;
-    padding: 9px;
-    text-align: center;
-    font-size: 12px;
-    font-weight: 700;
-    color: white;
-    cursor: pointer;
-  }
-
-  /* ── Legend ── */
-  .legend {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 48px;
-    padding: 20px 24px;
-    background: rgba(255,255,255,0.03);
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.07);
-  }
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--tt-grey);
-  }
-  .legend-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-  }
-
-  /* ── Section divider ── */
-  .section-divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-    margin: 48px 0;
-  }
-
-  /* ── Annotation ── */
-  .annotation {
-    font-size: 10px;
-    color: var(--tt-grey2);
-    text-align: center;
-    max-width: 220px;
-    line-height: 1.5;
-    font-style: italic;
-  }
-
-  /* scrollbar */
+  .creator-badge { position: absolute; bottom: 10px; left: 8px; background: rgba(155,89,182,0.25); border: 1px solid rgba(155,89,182,0.4); border-radius: 20px; padding: 3px 8px; font-size: 8px; color: #d4a8f5; font-weight: 600; }
+  .duet-controls { position: absolute; bottom: 70px; left: 0; right: 0; padding: 10px 14px 8px; background: rgba(0,0,0,0.85); z-index: 25; }
+  .record-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 8px; }
+  .record-btn { width: 52px; height: 52px; border-radius: 50%; background: var(--tt-red); border: 3px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .side-ctrl { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .stitch-preview { position: absolute; top: 44px; left: 0; right: 0; height: 180px; background: linear-gradient(160deg, #1a1a2e, #0f3460); overflow: hidden; }
+  .stitch-clip-label { position: absolute; top: 8px; left: 10px; background: var(--tt-red); border-radius: 4px; padding: 2px 7px; font-size: 8px; font-weight: 700; color: white; }
+  .stitch-duration { position: absolute; bottom: 8px; right: 10px; background: rgba(0,0,0,0.6); border-radius: 4px; padding: 2px 6px; font-size: 8px; color: white; }
+  .stitch-your-section { position: absolute; top: 224px; left: 0; right: 0; height: 100px; background: #1c1c1c; display: flex; align-items: center; justify-content: center; border-top: 1px solid var(--tt-border); }
+  .stitch-post-btn { margin: 6px 16px 0; background: var(--tt-red); border-radius: 8px; padding: 9px; text-align: center; font-size: 12px; font-weight: 700; color: white; cursor: pointer; }
+  .legend { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 48px; padding: 20px 24px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.07); }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--tt-grey); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .section-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); margin: 48px 0; }
+  .annotation { font-size: 10px; color: var(--tt-grey2); text-align: center; max-width: 220px; line-height: 1.5; font-style: italic; }
   ::-webkit-scrollbar { width: 4px; height: 4px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
@@ -753,16 +107,13 @@
 </head>
 <body>
 
-<!-- ── PAGE HEADER ── -->
 <div class="page-header">
   <div class="badge">Figma Reference Mockups</div>
   <h1>Consent-Aware Resharing on TikTok</h1>
   <p>13 prototype screens across 4 features. The first 3 features (Repost, Duet, Stitch) follow the same 3-screen pattern: baseline → consent cue → contextual detail, with cue prominence scaling with feature invasiveness. The 4th feature (Per-Video Controls) follows a 4-screen creator flow: post view → send to panel → privacy settings → confirmation.</p>
 </div>
 
-<!-- ════════════════════════════════════════ -->
-<!--  REPOST FLOW                            -->
-<!-- ════════════════════════════════════════ -->
+<!-- ═══════════════════ REPOST FLOW ═══════════════════ -->
 <div class="feature-section">
   <div class="feature-label">
     <span class="pill pill-repost">Repost</span>
@@ -770,36 +121,18 @@
   </div>
   <div class="screens-row">
 
-    <!-- R1: Video Feed Baseline -->
+    <!-- Screen 1: Baseline -->
     <div class="phone-wrap">
       <span class="screen-label">Screen 1 — Baseline</span>
       <div class="phone">
         <div class="video-bg"><div class="video-grain"></div></div>
-        <div class="status-bar">
-          <span class="status-time">9:41</span>
-          <div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div>
-        </div>
-        <div class="top-nav">
-          <span>Following</span>
-          <span class="active">For you</span>
-          <span class="search-icon">🔍</span>
-        </div>
+        <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+        <div class="top-nav"><span>Following</span><span class="active">For you</span><span class="search-icon">🔍</span></div>
         <div class="action-bar">
-          <div class="action-item">
-            <div class="action-icon avatar">TA</div>
-          </div>
-          <div class="action-item">
-            <div class="action-icon">♥</div>
-            <span class="action-count">3.1M</span>
-          </div>
-          <div class="action-item">
-            <div class="action-icon">💬</div>
-            <span class="action-count">45.4K</span>
-          </div>
-          <div class="action-item">
-            <div class="action-icon">↗</div>
-            <span class="action-count">183.9K</span>
-          </div>
+          <div class="action-item"><div class="action-icon avatar">TA</div></div>
+          <div class="action-item"><div class="action-icon">♥</div><span class="action-count">3.1M</span></div>
+          <div class="action-item"><div class="action-icon">💬</div><span class="action-count">45.4K</span></div>
+          <div class="action-item"><div class="action-icon">↗</div><span class="action-count">183.9K</span></div>
         </div>
         <div class="creator-info">
           <div class="creator-name">@tomharvey</div>
@@ -817,15 +150,13 @@
       <span class="annotation">Standard TikTok feed.<br>No changes. Reference point.</span>
     </div>
 
-    <!-- R2: Share Sheet with consent cue -->
+    <!-- Screen 2: Share Sheet — matches reference image -->
     <div class="phone-wrap">
       <span class="screen-label">Screen 2 — Consent Cue</span>
       <div class="phone">
-        <div class="video-bg" style="filter: brightness(0.4);"><div class="video-grain"></div></div>
-        <div class="status-bar">
-          <span class="status-time">9:41</span>
-          <div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div>
-        </div>
+        <div class="video-bg" style="filter:brightness(0.4);"><div class="video-grain"></div></div>
+        <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+
         <!-- Send To sheet — mirrors TikTok's real panel layout -->
         <div class="share-sheet" style="height: 400px; padding-bottom: 0;">
           <div class="sheet-handle"></div>
@@ -865,12 +196,11 @@
 
           <!-- Row 2: Platform actions — Repost highlighted -->
           <div style="display:flex; gap:0; overflow-x:auto; padding: 10px 10px 10px; scrollbar-width:none;">
-            <!-- ★ REPOST — highlighted with consent cue annotation -->
+            <!-- ★ REPOST — grey highlight -->
             <div class="share-icon-item" style="min-width:52px; position:relative;">
-              <div class="share-icon-circle" style="background:#f5a623; color:white; font-size:17px; box-shadow: 0 0 0 2px #f5a623, 0 0 10px rgba(245,166,35,0.5);">🔁</div>
-              <span class="share-icon-label" style="color:#f5a623; font-weight:700;">Repost</span>
-              <!-- consent cue dot -->
-              <div style="position:absolute; top:-2px; right:6px; width:7px; height:7px; background:var(--tt-red); border-radius:50%; border:1px solid #1e1e1e;"></div>
+              <div class="share-icon-circle" style="background:#2a2a2a; border:1.5px solid #aaaaaa; font-size:17px; box-shadow: 0 0 8px rgba(170,170,170,0.3);">🔁</div>
+              <span class="share-icon-label" style="color:#aaaaaa; font-weight:700;">Repost</span>
+              <div style="position:absolute; top:-2px; right:6px; width:7px; height:7px; background:#aaaaaa; border-radius:50%; border:1px solid #1e1e1e;"></div>
             </div>
             <div class="share-icon-item" style="min-width:52px;">
               <div class="share-icon-circle" style="background:#2D5BE3; font-size:17px;">🔗</div>
@@ -894,17 +224,17 @@
 
           <!-- Row 3: Creation actions — Duet & Stitch highlighted -->
           <div style="display:flex; gap:0; overflow-x:auto; padding: 10px 10px 6px; scrollbar-width:none;">
-            <!-- ★ DUET — highlighted -->
+            <!-- ★ DUET — blue highlight -->
             <div class="share-icon-item" style="min-width:52px; position:relative;">
               <div class="share-icon-circle" style="background:#2a2a2a; border:1.5px solid #7ba7f7; font-size:17px; box-shadow: 0 0 8px rgba(45,91,227,0.45);">👥</div>
               <span class="share-icon-label" style="color:#7ba7f7; font-weight:700;">Duet</span>
               <div style="position:absolute; top:-2px; right:6px; width:7px; height:7px; background:var(--tt-blue); border-radius:50%; border:1px solid #1e1e1e;"></div>
             </div>
-            <!-- ★ STITCH — highlighted -->
+            <!-- ★ STITCH — orange highlight -->
             <div class="share-icon-item" style="min-width:52px; position:relative;">
-              <div class="share-icon-circle" style="background:#2a2a2a; border:1.5px solid #fe2c55; font-size:17px; box-shadow: 0 0 8px rgba(254,44,85,0.45);">✂️</div>
-              <span class="share-icon-label" style="color:#fe2c55; font-weight:700;">Stitch</span>
-              <div style="position:absolute; top:-2px; right:6px; width:7px; height:7px; background:var(--tt-red); border-radius:50%; border:1px solid #1e1e1e;"></div>
+              <div class="share-icon-circle" style="background:#2a2a2a; border:1.5px solid #fb923c; font-size:17px; box-shadow: 0 0 8px rgba(251,146,60,0.45);">✂️</div>
+              <span class="share-icon-label" style="color:#fb923c; font-weight:700;">Stitch</span>
+              <div style="position:absolute; top:-2px; right:6px; width:7px; height:7px; background:#fb923c; border-radius:50%; border:1px solid #1e1e1e;"></div>
             </div>
             <div class="share-icon-item" style="min-width:52px;">
               <div class="share-icon-circle" style="background:#2a2a2a; font-size:17px;">🎯</div>
@@ -920,9 +250,9 @@
             </div>
           </div>
 
-          <!-- Consent cue strip at bottom of sheet -->
+          <!-- Consent cue strip — amber background, updated label colours -->
           <div style="margin: 6px 12px 10px; padding: 6px 10px; background: rgba(245,166,35,0.08); border: 1px solid rgba(245,166,35,0.2); border-radius: 8px; display:flex; align-items:center; gap:7px;">
-            <span style="font-size:9px; color:rgba(255,255,255,0.5); line-height:1.4;"><span style="color:#f5a623; font-weight:600;">Repost</span> may reach audiences beyond the original context <span style="color:rgba(255,255,255,0.3);">·</span> <span style="color:#7ba7f7; font-weight:600;">Duet</span> &amp; <span style="color:#fe2c55; font-weight:600;">Stitch</span> use the creator's content</span>
+            <span style="font-size:9px; color:rgba(255,255,255,0.5); line-height:1.4;"><span style="color:#aaaaaa; font-weight:600;">Repost</span> may reach audiences beyond the original context <span style="color:rgba(255,255,255,0.3);">·</span> <span style="color:#7ba7f7; font-weight:600;">Duet</span> &amp; <span style="color:#fb923c; font-weight:600;">Stitch</span> use the creator's content</span>
             <div class="info-icon" style="flex-shrink:0; border-color:#aaa;">i</div>
           </div>
         </div>
@@ -935,23 +265,19 @@
           <div class="nav-item"><span class="nav-icon">👤</span><span>Profile</span></div>
         </div>
       </div>
-      <span class="annotation">TikTok "Send to" panel layout.<br>Repost (row 2), Duet &amp; Stitch (row 3) highlighted with consent cue strip.</span>
+      <span class="annotation">Square icons, ✓ Reposted state,<br>purple Duet, orange Stitch,<br>plain grey consent strip.</span>
     </div>
 
-    <!-- R3: Progressive disclosure -->
+    <!-- Screen 3: Contextual Detail -->
     <div class="phone-wrap">
       <span class="screen-label">Screen 3 — Contextual Detail</span>
       <div class="phone">
-        <div class="video-bg" style="filter: brightness(0.4);"><div class="video-grain"></div></div>
-        <div class="status-bar">
-          <span class="status-time">9:41</span>
-          <div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div>
-        </div>
-        <div class="share-sheet" style="height: 360px;">
+        <div class="video-bg" style="filter:brightness(0.4);"><div class="video-grain"></div></div>
+        <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+        <div class="share-sheet" style="height:360px;">
           <div class="sheet-handle"></div>
           <div class="sheet-title">About Reposting</div>
           <div class="sheet-divider"></div>
-          <!-- Disclosure panel -->
           <div class="disclosure-panel">
             <div class="dp-title">📢 Audience reach</div>
             <div class="dp-body">When you repost, this video is shared with your followers and may appear on other users' For You pages — expanding its reach beyond the original creator's audience.</div>
@@ -975,9 +301,7 @@
 
 <div class="section-divider"></div>
 
-<!-- ════════════════════════════════════════ -->
-<!--  DUET FLOW                              -->
-<!-- ════════════════════════════════════════ -->
+<!-- ═══════════════════ DUET FLOW ═══════════════════ -->
 <div class="feature-section">
   <div class="feature-label">
     <span class="pill pill-duet">Duet</span>
@@ -985,20 +309,13 @@
   </div>
   <div class="screens-row">
 
-    <!-- D1: Baseline -->
+    <!-- Screen 4: Baseline -->
     <div class="phone-wrap">
       <span class="screen-label">Screen 4 — Baseline</span>
       <div class="phone">
         <div class="video-bg"><div class="video-grain"></div></div>
-        <div class="status-bar">
-          <span class="status-time">9:41</span>
-          <div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div>
-        </div>
-        <div class="top-nav">
-          <span>Following</span>
-          <span class="active">For you</span>
-          <span class="search-icon">🔍</span>
-        </div>
+        <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+        <div class="top-nav"><span>Following</span><span class="active">For you</span><span class="search-icon">🔍</span></div>
         <div class="action-bar">
           <div class="action-item"><div class="action-icon avatar">TA</div></div>
           <div class="action-item"><div class="action-icon">♥</div><span class="action-count">3.1M</span></div>
@@ -1021,15 +338,11 @@
       <span class="annotation">Same baseline. User taps share<br>then selects Duet.</span>
     </div>
 
-    <!-- D2: Duet setup + consent cue -->
+    <!-- Screen 5: Duet setup + consent cue -->
     <div class="phone-wrap">
       <span class="screen-label">Screen 5 — Consent Cue</span>
-      <div class="phone" style="background: #111;">
-        <div class="status-bar" style="background: #000;">
-          <span class="status-time">9:41</span>
-          <div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div>
-        </div>
-        <!-- Duet split view -->
+      <div class="phone" style="background:#111;">
+        <div class="status-bar" style="background:#000;"><span class="status-time">9:41</span><div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
         <div class="duet-split">
           <div class="duet-left">
             <div class="video-grain"></div>
@@ -1037,21 +350,14 @@
             <div class="creator-badge">Original creator</div>
           </div>
           <div class="duet-right">
-            <div class="camera-placeholder">
-              <span class="cam-icon">📷</span>
-              <span>Your camera</span>
-            </div>
+            <div class="camera-placeholder"><span class="cam-icon">📷</span><span>Your camera</span></div>
             <div style="position:absolute;top:8px;right:8px;font-size:8px;color:rgba(255,255,255,0.4);">You</div>
           </div>
         </div>
-        <!-- Controls + consent cue -->
         <div class="duet-controls">
-          <!-- ★ CONSENT CUE — medium -->
-          <div class="consent-cue-medium" style="margin: 0 0 8px;">
+          <div class="consent-cue-medium" style="margin:0 0 8px;">
             <div class="info-icon">i</div>
-            <div class="cue-text">
-              Your duet will appear alongside <strong>@tomharvey's</strong> content and may reach audiences beyond the original post.
-            </div>
+            <div class="cue-text">Your duet will appear alongside <strong>@tomharvey's</strong> content and may reach audiences beyond the original post.</div>
           </div>
           <div class="record-row">
             <div class="side-ctrl">🔀</div>
@@ -1070,24 +376,19 @@
       <span class="annotation">Blue info card above record button.<br>Multi-party signal: names creator.</span>
     </div>
 
-    <!-- D3: Progressive disclosure -->
+    <!-- Screen 6: Contextual Detail -->
     <div class="phone-wrap">
       <span class="screen-label">Screen 6 — Contextual Detail</span>
-      <div class="phone" style="background: #111;">
-        <div class="status-bar" style="background: #000;">
-          <span class="status-time">9:41</span>
-          <div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div>
+      <div class="phone" style="background:#111;">
+        <div class="status-bar" style="background:#000;"><span class="status-time">9:41</span><div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+        <div class="duet-split" style="filter:brightness(0.35);">
+          <div class="duet-left"></div><div class="duet-right"></div>
         </div>
-        <div class="duet-split" style="filter: brightness(0.35);">
-          <div class="duet-left"></div>
-          <div class="duet-right"></div>
-        </div>
-        <!-- Expanded info sheet -->
-        <div class="share-sheet" style="height: 320px; bottom: 70px;">
+        <div class="share-sheet" style="height:320px;bottom:70px;">
           <div class="sheet-handle"></div>
-          <div class="sheet-title" style="text-align:left; padding: 0 16px 10px; font-size:13px; font-weight:700; color: white;">About Duets</div>
+          <div class="sheet-title" style="text-align:left;padding:0 16px 10px;font-size:13px;font-weight:700;color:white;">About Duets</div>
           <div class="sheet-divider"></div>
-          <div class="disclosure-panel" style="margin-top: 8px;">
+          <div class="disclosure-panel" style="margin-top:8px;">
             <div class="dp-title">👥 Multi-party content</div>
             <div class="dp-body">A duet places your video side-by-side with <span style="color:#7ba7f7;">@tomharvey's</span> content in a new post. This post lives on your profile and may reach audiences who have never seen the original.</div>
             <div class="dp-note">@tomharvey cannot remove your duet but can choose to restrict duets on their future videos via their privacy settings.</div>
@@ -1110,30 +411,21 @@
 
 <div class="section-divider"></div>
 
-<!-- ════════════════════════════════════════ -->
-<!--  STITCH FLOW                            -->
-<!-- ════════════════════════════════════════ -->
+<!-- ═══════════════════ STITCH FLOW ═══════════════════ -->
 <div class="feature-section">
   <div class="feature-label">
     <span class="pill pill-stitch">Stitch</span>
-    <span class="desc">Strongest cue — embeds & potentially reframes creator content · FR1–FR6</span>
+    <span class="desc">Strongest cue — embeds &amp; potentially reframes creator content · FR1–FR6</span>
   </div>
   <div class="screens-row">
 
-    <!-- S1: Baseline -->
+    <!-- Screen 7: Baseline -->
     <div class="phone-wrap">
       <span class="screen-label">Screen 7 — Baseline</span>
       <div class="phone">
         <div class="video-bg"><div class="video-grain"></div></div>
-        <div class="status-bar">
-          <span class="status-time">9:41</span>
-          <div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div>
-        </div>
-        <div class="top-nav">
-          <span>Following</span>
-          <span class="active">For you</span>
-          <span class="search-icon">🔍</span>
-        </div>
+        <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+        <div class="top-nav"><span>Following</span><span class="active">For you</span><span class="search-icon">🔍</span></div>
         <div class="action-bar">
           <div class="action-item"><div class="action-icon avatar">TA</div></div>
           <div class="action-item"><div class="action-icon">♥</div><span class="action-count">3.1M</span></div>
@@ -1156,41 +448,21 @@
       <span class="annotation">Same baseline. User selects<br>Stitch from share options.</span>
     </div>
 
-    <!-- S2: Stitch setup + strong cue -->
+    <!-- Screen 8: Stitch setup + strong cue -->
     <div class="phone-wrap">
       <span class="screen-label">Screen 8 — Consent Cue</span>
-      <div class="phone" style="background: #111;">
-        <div class="status-bar" style="background: #000;">
-          <span class="status-time">9:41</span>
-          <div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div>
-        </div>
-        <!-- Stitch clip preview -->
-        <div class="stitch-preview">
-          <div class="video-grain"></div>
-          <div class="stitch-clip-label">✂ Stitch clip · @tomharvey</div>
-          <div class="stitch-duration">0:05</div>
-        </div>
-        <!-- Your section -->
-        <div class="stitch-your-section">
-          <div class="camera-placeholder">
-            <span class="cam-icon">📷</span>
-            <span>Your response</span>
-          </div>
-        </div>
-        <!-- ★ CONSENT CUE — strong -->
-        <div class="consent-cue-strong" style="position: absolute; bottom: 130px; left: 0; right: 0; margin: 0 12px;">
+      <div class="phone" style="background:#111;">
+        <div class="status-bar" style="background:#000;"><span class="status-time">9:41</span><div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+        <div class="stitch-preview"><div class="video-grain"></div><div class="stitch-clip-label">✂ Stitch clip · @tomharvey</div><div class="stitch-duration">0:05</div></div>
+        <div class="stitch-your-section"><div class="camera-placeholder"><span class="cam-icon">📷</span><span>Your response</span></div></div>
+        <div class="consent-cue-strong" style="position:absolute;bottom:130px;left:0;right:0;margin:0 12px;">
           <div class="cue-header">
             <div class="info-icon">!</div>
             <span>You are stitching @tomharvey's content</span>
           </div>
-          <div class="cue-body">
-            This clip will be embedded in your new post, which may reach a <span class="cue-creator">different audience and context</span> than the original video.
-          </div>
+          <div class="cue-body">This clip will be embedded in your new post, which may reach a <span class="cue-creator">different audience and context</span> than the original video.</div>
         </div>
-        <!-- Post button -->
-        <div style="position:absolute; bottom: 78px; left: 0; right: 0;">
-          <div class="stitch-post-btn">Post Stitch</div>
-        </div>
+        <div style="position:absolute;bottom:78px;left:0;right:0;"><div class="stitch-post-btn">Post Stitch</div></div>
         <div class="bottom-nav">
           <div class="nav-item active"><span class="nav-icon">🏠</span><span>Home</span></div>
           <div class="nav-item"><span class="nav-icon">👥</span><span>Friends</span></div>
@@ -1202,20 +474,17 @@
       <span class="annotation">Amber card above Post button.<br>Most prominent of 3 features.</span>
     </div>
 
-    <!-- S3: Progressive disclosure -->
+    <!-- Screen 9: Contextual Detail -->
     <div class="phone-wrap">
       <span class="screen-label">Screen 9 — Contextual Detail</span>
-      <div class="phone" style="background: #111;">
-        <div class="status-bar" style="background: #000;">
-          <span class="status-time">9:41</span>
-          <div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div>
-        </div>
-        <div style="position:absolute; top:44px; bottom:70px; left:0; right:0; background: #0d0d0d; filter: brightness(0.4);"></div>
-        <div class="share-sheet" style="height: 390px; bottom: 70px;">
+      <div class="phone" style="background:#111;">
+        <div class="status-bar" style="background:#000;"><span class="status-time">9:41</span><div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+        <div style="position:absolute;top:44px;bottom:70px;left:0;right:0;background:#0d0d0d;filter:brightness(0.4);"></div>
+        <div class="share-sheet" style="height:390px;bottom:70px;">
           <div class="sheet-handle"></div>
-          <div class="sheet-title" style="text-align:left; padding: 0 16px 10px; font-size:13px; font-weight:700; color: white;">About Stitching</div>
+          <div class="sheet-title" style="text-align:left;padding:0 16px 10px;font-size:13px;font-weight:700;color:white;">About Stitching</div>
           <div class="sheet-divider"></div>
-          <div class="disclosure-panel" style="margin-top: 8px;">
+          <div class="disclosure-panel" style="margin-top:8px;">
             <div class="dp-title">✂️ Embedding another's content</div>
             <div class="dp-body">Stitching clips part of <span style="color:#7ba7f7;">@tomharvey's</span> video into your own new post. Their content will appear in a potentially different context and may reach audiences who never saw the original.</div>
             <div class="dp-note">Consider whether your new framing reflects the intent of the original video. @tomharvey will be credited automatically and will receive a notification.</div>
@@ -1236,61 +505,39 @@
   </div>
 </div>
 
-<!-- ── Per-Video Controls Section ── -->
 <div class="section-divider"></div>
 
+<!-- ═══════════════════ PER-VIDEO CONTROLS ═══════════════════ -->
 <div class="feature-section">
   <div class="feature-label">
-    <span class="pill" style="background: rgba(155,89,182,0.15); color: #c39bd3; border: 1px solid rgba(155,89,182,0.3);">Per-Video Controls</span>
+    <span class="pill" style="background:rgba(155,89,182,0.15);color:#c39bd3;border:1px solid rgba(155,89,182,0.3);">Per-Video Controls</span>
     <span class="desc">Creator-side feature — granular resharing preferences per individual post · FR7</span>
   </div>
-
   <div class="screens-row">
 
-    <!-- Screen 10: Creator's own post baseline -->
+    <!-- Screen 10: Creator's own post -->
     <div class="phone-wrap">
       <span class="screen-label">Screen 10 — Creator's Post</span>
       <div class="phone">
-        <!-- Generic warm-toned video background -->
-        <div style="position:absolute; inset:0; background: linear-gradient(170deg, #2c1a0e 0%, #3d2512 35%, #1a0f06 100%); overflow:hidden;">
+        <div style="position:absolute;inset:0;background:linear-gradient(170deg,#2c1a0e 0%,#3d2512 35%,#1a0f06 100%);overflow:hidden;">
           <div class="video-grain"></div>
-          <!-- Generic street-scene silhouette shapes -->
-          <div style="position:absolute; bottom:80px; left:0; right:0; height:200px; background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);"></div>
-          <div style="position:absolute; top:80px; left:20px; width:80px; height:140px; background:rgba(255,200,120,0.07); border-radius:4px;"></div>
-          <div style="position:absolute; top:60px; left:110px; width:60px; height:160px; background:rgba(255,200,120,0.05); border-radius:4px;"></div>
+          <div style="position:absolute;bottom:80px;left:0;right:0;height:200px;background:linear-gradient(to top,rgba(0,0,0,0.5),transparent);"></div>
+          <div style="position:absolute;top:80px;left:20px;width:80px;height:140px;background:rgba(255,200,120,0.07);border-radius:4px;"></div>
+          <div style="position:absolute;top:60px;left:110px;width:60px;height:160px;background:rgba(255,200,120,0.05);border-radius:4px;"></div>
         </div>
-        <div class="status-bar">
-          <span class="status-time">9:41</span>
-          <div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div>
-        </div>
-        <div class="top-nav">
-          <span>Following</span>
-          <span class="active">For you</span>
-          <span class="search-icon">🔍</span>
-        </div>
+        <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+        <div class="top-nav"><span>Following</span><span class="active">For you</span><span class="search-icon">🔍</span></div>
         <div class="action-bar">
-          <div class="action-item">
-            <div class="action-icon avatar">ME</div>
-          </div>
-          <div class="action-item">
-            <div class="action-icon">♥</div>
-            <span class="action-count">1.2K</span>
-          </div>
-          <div class="action-item">
-            <div class="action-icon">💬</div>
-            <span class="action-count">84</span>
-          </div>
-          <div class="action-item">
-            <div class="action-icon">↗</div>
-            <span class="action-count">···</span>
-          </div>
+          <div class="action-item"><div class="action-icon avatar">ME</div></div>
+          <div class="action-item"><div class="action-icon">♥</div><span class="action-count">1.2K</span></div>
+          <div class="action-item"><div class="action-icon">💬</div><span class="action-count">84</span></div>
+          <div class="action-item"><div class="action-icon">↗</div><span class="action-count">···</span></div>
         </div>
         <div class="creator-info">
           <div class="creator-name">@user_creator</div>
           <div class="creator-caption">my video 🎬 #content #creator</div>
           <div class="music-bar"><span>♪</span><span>Original sound · user_creator</span></div>
         </div>
-
         <div class="bottom-nav">
           <div class="nav-item"><span class="nav-icon">🏠</span><span>Home</span></div>
           <div class="nav-item"><span class="nav-icon">👥</span><span>Friends</span></div>
@@ -1302,108 +549,47 @@
       <span class="annotation">Creator sees their own post.<br>Taps ↗ share → Send to panel.</span>
     </div>
 
-    <!-- Screen 11: Send to panel (real TikTok layout) — creator's own video -->
+    <!-- Screen 11: Send to panel -->
     <div class="phone-wrap">
       <span class="screen-label">Screen 11 — Send To Panel</span>
       <div class="phone">
-        <div style="position:absolute; inset:0; background: linear-gradient(170deg, #2c1a0e 0%, #3d2512 35%, #1a0f06 100%); filter: brightness(0.4); overflow:hidden;">
-          <div class="video-grain"></div>
-        </div>
-        <div class="status-bar">
-          <span class="status-time">9:41</span>
-          <div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div>
-        </div>
-
-        <!-- Send To sheet -->
-        <div class="share-sheet" style="height: 410px; padding-bottom: 0;">
+        <div style="position:absolute;inset:0;background:linear-gradient(170deg,#2c1a0e,#1a0f06);filter:brightness(0.4);overflow:hidden;"><div class="video-grain"></div></div>
+        <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+        <div class="share-sheet" style="height:410px;padding-bottom:0;">
           <div class="sheet-handle"></div>
-
-          <!-- Header -->
-          <div style="display:flex; align-items:center; justify-content:space-between; padding: 0 14px 10px;">
-            <span style="font-size:15px; color:white;">🔍</span>
-            <span style="font-size:13px; font-weight:700; color:white;">Send to</span>
-            <span style="font-size:15px; color:white;">✕</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:0 14px 10px;">
+            <span style="font-size:15px;color:white;">🔍</span>
+            <span style="font-size:13px;font-weight:700;color:white;">Send to</span>
+            <span style="font-size:15px;color:white;">✕</span>
           </div>
-
-          <!-- Row 1: Generic contacts -->
-          <div style="display:flex; gap:0; overflow-x:auto; padding: 0 10px 12px; scrollbar-width:none;">
-            <div class="share-icon-item" style="min-width:48px;">
-              <div class="share-icon-circle" style="background:#3a3a3a; font-size:13px; color:#ddd;">👤</div>
-              <span class="share-icon-label">Friend 1</span>
-            </div>
-            <div class="share-icon-item" style="min-width:48px;">
-              <div class="share-icon-circle" style="background:#3a3a3a; font-size:13px; color:#ddd;">👥</div>
-              <span class="share-icon-label">Group A</span>
-            </div>
-            <div class="share-icon-item" style="min-width:48px;">
-              <div class="share-icon-circle" style="background:#3a3a3a; font-size:13px; color:#ddd;">👤</div>
-              <span class="share-icon-label">Friend 2</span>
-            </div>
-            <div class="share-icon-item" style="min-width:48px;">
-              <div class="share-icon-circle" style="background:#3a3a3a; font-size:13px; color:#ddd;">👤</div>
-              <span class="share-icon-label">Friend 3</span>
-            </div>
-            <div class="share-icon-item" style="min-width:48px;">
-              <div class="share-icon-circle" style="background:#3a3a3a; font-size:13px; color:#ddd;">👤</div>
-              <span class="share-icon-label">Friend 4</span>
-            </div>
+          <div style="display:flex;gap:0;overflow-x:auto;padding:0 10px 12px;scrollbar-width:none;">
+            <div class="share-icon-item" style="min-width:48px;"><div class="share-icon-circle" style="background:#3a3a3a;font-size:13px;color:#ddd;">👤</div><span class="share-icon-label">Friend 1</span></div>
+            <div class="share-icon-item" style="min-width:48px;"><div class="share-icon-circle" style="background:#3a3a3a;font-size:13px;color:#ddd;">👥</div><span class="share-icon-label">Group A</span></div>
+            <div class="share-icon-item" style="min-width:48px;"><div class="share-icon-circle" style="background:#3a3a3a;font-size:13px;color:#ddd;">👤</div><span class="share-icon-label">Friend 2</span></div>
+            <div class="share-icon-item" style="min-width:48px;"><div class="share-icon-circle" style="background:#3a3a3a;font-size:13px;color:#ddd;">👤</div><span class="share-icon-label">Friend 3</span></div>
+            <div class="share-icon-item" style="min-width:48px;"><div class="share-icon-circle" style="background:#3a3a3a;font-size:13px;color:#ddd;">👤</div><span class="share-icon-label">Friend 4</span></div>
           </div>
-
           <div class="sheet-divider"></div>
-
-          <!-- Row 2: Platform share actions -->
-          <div style="display:flex; gap:0; overflow-x:auto; padding: 10px 10px 10px; scrollbar-width:none;">
-            <div class="share-icon-item" style="min-width:52px;">
-              <div class="share-icon-circle" style="background:#2D5BE3; font-size:17px;">🔗</div>
-              <span class="share-icon-label">Copy link</span>
-            </div>
-            <div class="share-icon-item" style="min-width:52px;">
-              <div class="share-icon-circle" style="background:#25d366; font-size:17px;">💬</div>
-              <span class="share-icon-label">WhatsApp</span>
-            </div>
-            <div class="share-icon-item" style="min-width:52px;">
-              <div class="share-icon-circle" style="background:#34b7f1; font-size:17px;">💬</div>
-              <span class="share-icon-label">SMS</span>
-            </div>
-            <div class="share-icon-item" style="min-width:52px;">
-              <div class="share-icon-circle" style="background:#fffc00; font-size:17px;">👻</div>
-              <span class="share-icon-label">Snapchat</span>
-            </div>
-            <div class="share-icon-item" style="min-width:52px;">
-              <div class="share-icon-circle" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045); font-size:17px;">📷</div>
-              <span class="share-icon-label">Instagram</span>
-            </div>
+          <div style="display:flex;gap:0;overflow-x:auto;padding:10px 10px;scrollbar-width:none;">
+            <div class="share-icon-item" style="min-width:52px;"><div class="share-icon-circle" style="background:#2D5BE3;font-size:17px;">🔗</div><span class="share-icon-label">Copy link</span></div>
+            <div class="share-icon-item" style="min-width:52px;"><div class="share-icon-circle" style="background:#25d366;font-size:17px;">💬</div><span class="share-icon-label">WhatsApp</span></div>
+            <div class="share-icon-item" style="min-width:52px;"><div class="share-icon-circle" style="background:#34b7f1;font-size:17px;">💬</div><span class="share-icon-label">SMS</span></div>
+            <div class="share-icon-item" style="min-width:52px;"><div class="share-icon-circle" style="background:#fffc00;font-size:17px;">👻</div><span class="share-icon-label">Snapchat</span></div>
+            <div class="share-icon-item" style="min-width:52px;"><div class="share-icon-circle" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);font-size:17px;">📷</div><span class="share-icon-label">Instagram</span></div>
           </div>
-
           <div class="sheet-divider"></div>
-
-          <!-- Row 3: Creator-only actions — Privacy settings highlighted -->
-          <div style="display:flex; gap:0; overflow-x:auto; padding: 10px 10px 6px; scrollbar-width:none;">
-            <!-- ★ Privacy settings — highlighted as the entry point -->
-            <div class="share-icon-item" style="min-width:52px; position:relative;">
-              <div class="share-icon-circle" style="background:#2a2a2a; border:1.5px solid #c39bd3; font-size:17px; box-shadow: 0 0 8px rgba(155,89,182,0.5);">🔒</div>
-              <span class="share-icon-label" style="color:#c39bd3; font-weight:700;">Privacy</span>
-              <div style="position:absolute; top:-2px; right:6px; width:7px; height:7px; background:#9b59b6; border-radius:50%; border:1px solid #1e1e1e;"></div>
+          <div style="display:flex;gap:0;overflow-x:auto;padding:10px 10px 6px;scrollbar-width:none;">
+            <div class="share-icon-item" style="min-width:52px;position:relative;">
+              <div class="share-icon-circle" style="background:#2a2a2a;border:1.5px solid #c39bd3;font-size:17px;box-shadow:0 0 8px rgba(155,89,182,0.5);">🔒</div>
+              <span class="share-icon-label" style="color:#c39bd3;font-weight:700;">Privacy</span>
+              <div style="position:absolute;top:-2px;right:6px;width:7px;height:7px;background:#9b59b6;border-radius:50%;border:1px solid #1e1e1e;"></div>
             </div>
-            <div class="share-icon-item" style="min-width:52px;">
-              <div class="share-icon-circle" style="background:#2a2a2a; font-size:17px;">🖼</div>
-              <span class="share-icon-label">Live Photo</span>
-            </div>
-            <div class="share-icon-item" style="min-width:52px;">
-              <div class="share-icon-circle" style="background:#2a2a2a; font-size:17px;">🎞</div>
-              <span class="share-icon-label">Share as GIF</span>
-            </div>
-            <div class="share-icon-item" style="min-width:52px;">
-              <div class="share-icon-circle" style="background:#2a2a2a; font-size:17px;">📊</div>
-              <span class="share-icon-label">Ad settings</span>
-            </div>
-            <div class="share-icon-item" style="min-width:52px;">
-              <div class="share-icon-circle" style="background:#2a2a2a; font-size:17px;">🗑</div>
-              <span class="share-icon-label">Delete</span>
-            </div>
+            <div class="share-icon-item" style="min-width:52px;"><div class="share-icon-circle" style="background:#2a2a2a;font-size:17px;">🖼</div><span class="share-icon-label">Live Photo</span></div>
+            <div class="share-icon-item" style="min-width:52px;"><div class="share-icon-circle" style="background:#2a2a2a;font-size:17px;">🎞</div><span class="share-icon-label">Share as GIF</span></div>
+            <div class="share-icon-item" style="min-width:52px;"><div class="share-icon-circle" style="background:#2a2a2a;font-size:17px;">📊</div><span class="share-icon-label">Ad settings</span></div>
+            <div class="share-icon-item" style="min-width:52px;"><div class="share-icon-circle" style="background:#2a2a2a;font-size:17px;">🗑</div><span class="share-icon-label">Delete</span></div>
           </div>
         </div>
-
         <div class="bottom-nav">
           <div class="nav-item active"><span class="nav-icon">🏠</span><span>Home</span></div>
           <div class="nav-item"><span class="nav-icon">👥</span><span>Friends</span></div>
@@ -1415,89 +601,89 @@
       <span class="annotation">Creator's Send to panel.<br>Taps Privacy settings (row 3).</span>
     </div>
 
-    <!-- Screen 12: Privacy Settings panel — real TikTok layout + Duet/Stitch toggles -->
+    <!-- Screen 12: Privacy Settings — with Allow reposts toggle added -->
     <div class="phone-wrap">
       <span class="screen-label">Screen 12 — Privacy Settings</span>
-      <div class="phone" style="background: #111;">
-        <div class="status-bar" style="background: #000;">
-          <span class="status-time">9:41</span>
-          <div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div>
-        </div>
-        <div style="position:absolute; inset:0; background: linear-gradient(170deg, #2c1a0e, #1a0f06); filter: brightness(0.25);"></div>
+      <div class="phone" style="background:#111;">
+        <div class="status-bar" style="background:#000;"><span class="status-time">9:41</span><div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(170deg,#2c1a0e,#1a0f06);filter:brightness(0.25);"></div>
 
-        <!-- Privacy settings sheet — tall to fit all controls -->
-        <div class="share-sheet" style="height: 510px;">
+        <div class="share-sheet" style="height:545px;">
           <div class="sheet-handle"></div>
-
-          <!-- Header -->
-          <div style="display:flex; align-items:center; justify-content:space-between; padding: 0 16px 14px;">
-            <span style="font-size:13px; font-weight:700; color:white; flex:1; text-align:center;">Privacy settings</span>
-            <span style="font-size:15px; color:white; cursor:pointer;">✕</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:0 16px 14px;">
+            <span style="font-size:13px;font-weight:700;color:white;flex:1;text-align:center;">Privacy settings</span>
+            <span style="font-size:15px;color:white;cursor:pointer;">✕</span>
           </div>
 
-          <!-- Who can watch block -->
-          <div style="margin: 0 12px 10px; background: rgba(255,255,255,0.06); border-radius: 12px; padding: 12px 14px;">
-            <div style="font-size: 12px; font-weight: 600; color: white; margin-bottom: 12px;">Who can watch this video</div>
-
-            <!-- Everyone -->
-            <div style="display:flex; align-items:center; justify-content:space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07);">
-              <span style="font-size: 12px; color: white;">Everyone</span>
-              <div style="width:18px; height:18px; border-radius:50%; border:1.5px solid #555;"></div>
+          <!-- Who can watch -->
+          <div style="margin:0 12px 10px;background:rgba(255,255,255,0.06);border-radius:12px;padding:12px 14px;">
+            <div style="font-size:12px;font-weight:600;color:white;margin-bottom:12px;">Who can watch this video</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+              <span style="font-size:12px;color:white;">Everyone</span>
+              <div style="width:18px;height:18px;border-radius:50%;border:1.5px solid #555;"></div>
             </div>
-
-            <!-- Friends — selected -->
-            <div style="display:flex; align-items:flex-start; justify-content:space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07);">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
               <div>
-                <div style="font-size: 12px; color: white; margin-bottom: 3px;">Friends</div>
-                <div style="font-size: 10px; color: #888;">Followers you follow back · 100 friends ›</div>
+                <div style="font-size:12px;color:white;margin-bottom:3px;">Friends</div>
+                <div style="font-size:10px;color:#888;">Followers you follow back · 100 friends ›</div>
               </div>
-              <div style="width:18px; height:18px; border-radius:50%; background: #fe2c55; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;">
-                <div style="width:8px; height:8px; border-radius:50%; background:white;"></div>
+              <div style="width:18px;height:18px;border-radius:50%;background:#fe2c55;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+                <div style="width:8px;height:8px;border-radius:50%;background:white;"></div>
               </div>
             </div>
-
-            <!-- Only you -->
-            <div style="display:flex; align-items:center; justify-content:space-between; padding: 8px 0 0;">
-              <span style="font-size: 12px; color: white;">Only you</span>
-              <div style="width:18px; height:18px; border-radius:50%; border:1.5px solid #555;"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0 0;">
+              <span style="font-size:12px;color:white;">Only you</span>
+              <div style="width:18px;height:18px;border-radius:50%;border:1.5px solid #555;"></div>
             </div>
           </div>
 
-          <!-- Allow comments -->
-          <div style="margin: 0 12px 8px; background: rgba(255,255,255,0.06); border-radius: 12px; padding: 12px 14px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.07);">
-              <span style="font-size: 12px; color: white; font-weight: 500;">Allow comments</span>
-              <!-- ON toggle — teal -->
-              <div style="width: 40px; height: 22px; background: #69c9d0; border-radius: 11px; position: relative; flex-shrink:0;">
-                <div style="width: 18px; height: 18px; background: white; border-radius: 50%; position: absolute; right: 2px; top: 2px;"></div>
+          <!-- Toggles block -->
+          <div style="margin:0 12px 8px;background:rgba(255,255,255,0.06);border-radius:12px;padding:12px 14px;">
+
+            <!-- Allow comments — ON teal -->
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.07);">
+              <span style="font-size:12px;color:white;font-weight:500;">Allow comments</span>
+              <div style="width:40px;height:22px;background:#69c9d0;border-radius:11px;position:relative;flex-shrink:0;">
+                <div style="width:18px;height:18px;background:white;border-radius:50%;position:absolute;right:2px;top:2px;"></div>
               </div>
             </div>
 
-            <!-- Duet toggle -->
-            <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.07);">
+            <!-- Allow reposts — OFF grey -->
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.07);">
               <div>
-                <div style="font-size: 12px; color: white; font-weight: 500;">👥 Allow duets</div>
-                <div style="font-size: 10px; color: #888; margin-top: 2px;">Others can create side-by-side videos</div>
+                <div style="font-size:12px;color:white;font-weight:500;">🔁 Allow reposts</div>
+                <div style="font-size:10px;color:#888;margin-top:2px;">Others can share this to their followers</div>
               </div>
-              <!-- ON toggle — blue -->
-              <div style="width: 40px; height: 22px; background: #2D5BE3; border-radius: 11px; position: relative; flex-shrink:0; margin-top:2px;">
-                <div style="width: 18px; height: 18px; background: white; border-radius: 50%; position: absolute; right: 2px; top: 2px;"></div>
+              <div style="width:40px;height:22px;background:#444;border-radius:11px;position:relative;flex-shrink:0;margin-top:2px;">
+                <div style="width:18px;height:18px;background:white;border-radius:50%;position:absolute;left:2px;top:2px;"></div>
               </div>
             </div>
 
-            <!-- Stitch toggle -->
-            <div style="display:flex; align-items:flex-start; justify-content:space-between;">
+            <!-- Allow duets — ON blue -->
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.07);">
               <div>
-                <div style="font-size: 12px; color: white; font-weight: 500;">✂ Allow stitches</div>
-                <div style="font-size: 10px; color: #888; margin-top: 2px;">Others can embed a clip in their posts</div>
+                <div style="font-size:12px;color:white;font-weight:500;">👥 Allow duets</div>
+                <div style="font-size:10px;color:#888;margin-top:2px;">Others can create side-by-side videos</div>
               </div>
-              <!-- OFF toggle -->
-              <div style="width: 40px; height: 22px; background: #444; border-radius: 11px; position: relative; flex-shrink:0; margin-top:2px;">
-                <div style="width: 18px; height: 18px; background: white; border-radius: 50%; position: absolute; left: 2px; top: 2px;"></div>
+              <div style="width:40px;height:22px;background:#2D5BE3;border-radius:11px;position:relative;flex-shrink:0;margin-top:2px;">
+                <div style="width:18px;height:18px;background:white;border-radius:50%;position:absolute;right:2px;top:2px;"></div>
+              </div>
+            </div>
+
+            <!-- Allow stitches — OFF grey -->
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+              <div>
+                <div style="font-size:12px;color:white;font-weight:500;">✂ Allow stitches</div>
+                <div style="font-size:10px;color:#888;margin-top:2px;">Others can embed a clip in their posts</div>
+              </div>
+              <div style="width:40px;height:22px;background:#444;border-radius:11px;position:relative;flex-shrink:0;margin-top:2px;">
+                <div style="width:18px;height:18px;background:white;border-radius:50%;position:absolute;left:2px;top:2px;"></div>
               </div>
             </div>
           </div>
 
+          <!-- Save settings button -->
+          <div style="margin:4px 12px 0;background:#fe2c55;border-radius:8px;padding:11px;text-align:center;font-size:13px;font-weight:700;color:white;cursor:pointer;">Save settings</div>
         </div>
 
         <div class="bottom-nav">
@@ -1508,28 +694,25 @@
           <div class="nav-item"><span class="nav-icon">👤</span><span>Profile</span></div>
         </div>
       </div>
-      <span class="annotation">Privacy settings panel: audience<br>selector + Duet &amp; Stitch toggles.</span>
+      <span class="annotation">Privacy settings: audience selector + Allow reposts (off), Duets (on), Stitches (off) + Save button.</span>
     </div>
 
-    <!-- Screen 13: Saved confirmation — unchanged -->
+    <!-- Screen 13: Saved confirmation -->
     <div class="phone-wrap">
       <span class="screen-label">Screen 13 — Preferences Saved</span>
-      <div class="phone" style="background: #111;">
-        <div class="status-bar" style="background: #000;">
-          <span class="status-time">9:41</span>
-          <div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div>
-        </div>
-        <div style="position:absolute; inset:0; background: linear-gradient(170deg, #2c1a0e, #1a0f06); filter: brightness(0.25);"></div>
-        <div class="share-sheet" style="height: 260px;">
+      <div class="phone" style="background:#111;">
+        <div class="status-bar" style="background:#000;"><span class="status-time">9:41</span><div class="status-icons"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(170deg,#2c1a0e,#1a0f06);filter:brightness(0.25);"></div>
+        <div class="share-sheet" style="height:270px;">
           <div class="sheet-handle"></div>
           <div class="sheet-divider"></div>
-          <div style="padding: 20px 16px; text-align: center;">
-            <div style="width: 48px; height: 48px; background: rgba(37,211,102,0.15); border: 1.5px solid #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 22px;">✓</div>
-            <div style="font-size: 14px; font-weight: 700; color: white; margin-bottom: 6px;">Preferences saved</div>
-            <div style="font-size: 11px; color: #aaa; line-height: 1.5; margin-bottom: 16px;">Audience: Friends only<br>Duets: On &nbsp;·&nbsp; Stitches: Off<br><span style="color: #666; font-size: 10px;">These settings apply to this video only</span></div>
-            <div style="display: flex; gap: 8px;">
-              <div style="flex:1; padding: 9px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; text-align:center; font-size: 11px; color: #aaa; cursor: pointer;">Change settings</div>
-              <div style="flex:1; padding: 9px; background: var(--tt-red); border-radius: 8px; text-align:center; font-size: 11px; color: white; font-weight: 600; cursor: pointer;">Done</div>
+          <div style="padding:20px 16px;text-align:center;">
+            <div style="width:48px;height:48px;background:rgba(37,211,102,0.15);border:1.5px solid #25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:22px;">✓</div>
+            <div style="font-size:14px;font-weight:700;color:white;margin-bottom:6px;">Preferences saved</div>
+            <div style="font-size:11px;color:#aaa;line-height:1.5;margin-bottom:16px;">Audience: Friends only<br>Reposts: Off &nbsp;·&nbsp; Duets: On &nbsp;·&nbsp; Stitches: Off<br><span style="color:#666;font-size:10px;">These settings apply to this video only</span></div>
+            <div style="display:flex;gap:8px;">
+              <div style="flex:1;padding:9px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:8px;text-align:center;font-size:11px;color:#aaa;cursor:pointer;">Change settings</div>
+              <div style="flex:1;padding:9px;background:var(--tt-red);border-radius:8px;text-align:center;font-size:11px;color:white;font-weight:600;cursor:pointer;">Done</div>
             </div>
           </div>
         </div>
@@ -1547,13 +730,13 @@
   </div>
 </div>
 
-<!-- ── Legend ── -->
+<!-- Legend -->
 <div class="legend">
-  <div class="legend-item"><div class="legend-dot" style="background: #aaa;"></div>Grey text cue = Repost (light)</div>
-  <div class="legend-item"><div class="legend-dot" style="background: #2D5BE3;"></div>Blue info card = Duet (medium)</div>
-  <div class="legend-item"><div class="legend-dot" style="background: #f59e0b;"></div>Amber card = Stitch (strong)</div>
-  <div class="legend-item"><div class="legend-dot" style="background: #25d366;"></div>Contextual detail = all 3 resharer flows</div>
-  <div class="legend-item"><div class="legend-dot" style="background: #9b59b6;"></div>Purple = Per-video controls (creator view) — Screens 10–13</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#aaa;"></div>Grey text cue = Repost (light)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#2D5BE3;"></div>Blue info card = Duet (medium)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;"></div>Amber card = Stitch (strong)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#25d366;"></div>Contextual detail = all 3 resharer flows</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#9b59b6;"></div>Purple = Per-video controls (creator view) — Screens 10–13</div>
 </div>
 
 </body>
